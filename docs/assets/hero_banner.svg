@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 270" width="1100" height="270" role="img" aria-label="SmartBuild HQ Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060B16"/>
+      <stop offset="55%" stop-color="#0C172D"/>
+      <stop offset="100%" stop-color="#081C2C"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E3A5F" stroke-width="0.6" stroke-opacity="0.32"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1100" height="270" rx="16"/>
+    </clipPath>
+    <style>
+      .font-main { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.85); }
+      }
+      @keyframes ringExpand {
+        0% { r: 10; opacity: 0.75; stroke-width: 2; }
+        100% { r: 62; opacity: 0; stroke-width: 0.5; }
+      }
+      @keyframes barBounce1 { 0%,100% { height: 22px; y: 162px; } 50% { height: 42px; y: 142px; } }
+      @keyframes barBounce2 { 0%,100% { height: 34px; y: 150px; } 50% { height: 18px; y: 166px; } }
+      @keyframes barBounce3 { 0%,100% { height: 28px; y: 156px; } 50% { height: 48px; y: 136px; } }
+      @keyframes barBounce4 { 0%,100% { height: 40px; y: 144px; } 50% { height: 24px; y: 160px; } }
+      @keyframes dashFlow {
+        from { stroke-dashoffset: 48; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes shimmer {
+        0% { transform: translateX(-220px); opacity: 0; }
+        45% { opacity: 0.45; }
+        100% { transform: translateX(1150px); opacity: 0; }
+      }
+      .live-dot { animation: pulseDot 1.8s ease-in-out infinite; transform-origin: 54px 41px; }
+      .ring-1 { animation: ringExpand 3.2s cubic-bezier(0.2, 0.7, 0.4, 1) infinite; }
+      .ring-2 { animation: ringExpand 3.2s cubic-bezier(0.2, 0.7, 0.4, 1) 1.6s infinite; }
+      .bar1 { animation: barBounce1 2.4s ease-in-out infinite; }
+      .bar2 { animation: barBounce2 2.0s ease-in-out infinite; }
+      .bar3 { animation: barBounce3 2.7s ease-in-out infinite; }
+      .bar4 { animation: barBounce4 2.2s ease-in-out infinite; }
+      .beam { stroke-dasharray: 8 8; animation: dashFlow 1.4s linear infinite; }
+      .shimmer-bar { animation: shimmer 5.5s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base & Grid -->
+    <rect width="1100" height="270" fill="url(#bgGrad)"/>
+    <rect width="1100" height="270" fill="url(#grid)"/>
+
+    <!-- Ambient Glows -->
+    <circle cx="910" cy="125" r="190" fill="url(#glowCyan)"/>
+    <circle cx="190" cy="240" r="170" fill="url(#glowEmerald)"/>
+
+    <!-- Top Luminous Accent Line + Shimmer -->
+    <rect x="0" y="0" width="1100" height="3" fill="url(#accentLine)"/>
+    <rect class="shimmer-bar" x="0" y="0" width="180" height="3" fill="#67E8F9"/>
+
+    <!-- Top Live Status Pill -->
+    <rect x="36" y="26" width="318" height="30" rx="15" fill="#0B2239" stroke="#164E63" stroke-width="1"/>
+    <circle class="live-dot" cx="54" cy="41" r="4.5" fill="#10B981"/>
+    <text x="68" y="45" class="font-mono" font-size="11.5" font-weight="600" fill="#6EE7B7" letter-spacing="0.6">LIVE TELEMETRY · 5s · 8 SENSORS · 4 ZONES</text>
+
+    <!-- Top Right Track Pill -->
+    <rect x="782" y="26" width="282" height="30" rx="15" fill="#0E1E38" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="923" y="45" text-anchor="middle" class="font-mono" font-size="11" font-weight="600" fill="#93C5FD" letter-spacing="0.8">DEPI · MICROSOFT DATA ENGINEER</text>
+
+    <!-- Hero Title & Subtitle -->
+    <text x="36" y="114" class="font-main" font-size="44" font-weight="800" fill="url(#titleGrad)" letter-spacing="-0.6">SmartBuild HQ</text>
+    <text x="36" y="144" class="font-main" font-size="17" font-weight="500" fill="#CBD5E1">Real-Time IoT Data Pipeline &amp; Building Intelligence Platform</text>
+    <text x="36" y="167" class="font-main" font-size="13" fill="#64748B">Hybrid Lambda &amp; Medallion Architecture (Bronze → Silver → Gold) · Azure &amp; Local SQL Server</text>
+
+    <!-- Bottom 4 KPI Mini-Cards -->
+    <g transform="translate(36, 192)">
+      <!-- KPI 1 -->
+      <rect x="0" y="0" width="172" height="54" rx="10" fill="#0B162B" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="14" y="23" class="font-mono" font-size="16" font-weight="700" fill="#38BDF8">11,153 ev/s</text>
+      <text x="14" y="42" class="font-main" font-size="11" fill="#94A3B8">Peak Throughput</text>
+
+      <!-- KPI 2 -->
+      <rect x="184" y="0" width="164" height="54" rx="10" fill="#0B162B" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="198" y="23" class="font-mono" font-size="16" font-weight="700" fill="#34D399">0.090 ms</text>
+      <text x="198" y="42" class="font-main" font-size="11" fill="#94A3B8">Avg Latency / Event</text>
+
+      <!-- KPI 3 -->
+      <rect x="360" y="0" width="168" height="54" rx="10" fill="#0B162B" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="374" y="23" class="font-mono" font-size="16" font-weight="700" fill="#A78BFA">12.07 MB</text>
+      <text x="374" y="42" class="font-main" font-size="11" fill="#94A3B8">Peak RAM @ 10k</text>
+
+      <!-- KPI 4 -->
+      <rect x="540" y="0" width="164" height="54" rx="10" fill="#0B162B" stroke="#1E3A5F" stroke-width="1"/>
+      <text x="554" y="23" class="font-mono" font-size="16" font-weight="700" fill="#FBBF24">7 / 7 PASS</text>
+      <text x="554" y="42" class="font-main" font-size="11" fill="#94A3B8">Automated Unit Tests</text>
+    </g>
+
+    <!-- Right Stylized Smart Tower + Radar Telemetry Widget -->
+    <g>
+      <!-- Glass Card Container -->
+      <rect x="782" y="74" width="282" height="172" rx="14" fill="#0A1529" fill-opacity="0.88" stroke="#1E3A5F" stroke-width="1.2"/>
+      <text x="800" y="96" class="font-mono" font-size="10.5" font-weight="600" fill="#38BDF8" letter-spacing="0.7">BLDG-CAI-01 · DIGITAL TWIN</text>
+
+      <!-- Expanding Radar Signal Rings -->
+      <circle class="ring-1" cx="852" cy="146" r="10" fill="none" stroke="#22D3EE"/>
+      <circle class="ring-2" cx="852" cy="146" r="10" fill="none" stroke="#10B981"/>
+
+      <!-- Stylized Tower Icon -->
+      <rect x="832" y="122" width="40" height="72" rx="4" fill="#112442" stroke="#38BDF8" stroke-width="1.5"/>
+      <line x1="852" y1="108" x2="852" y2="122" stroke="#34D399" stroke-width="2"/>
+      <circle cx="852" cy="107" r="3" fill="#34D399"/>
+      <!-- Building Floors / Windows -->
+      <rect x="840" y="132" width="8" height="6" rx="1" fill="#38BDF8"/>
+      <rect x="856" y="132" width="8" height="6" rx="1" fill="#38BDF8" opacity="0.6"/>
+      <rect x="840" y="145" width="8" height="6" rx="1" fill="#34D399"/>
+      <rect x="856" y="145" width="8" height="6" rx="1" fill="#38BDF8"/>
+      <rect x="840" y="158" width="8" height="6" rx="1" fill="#38BDF8" opacity="0.75"/>
+      <rect x="856" y="158" width="8" height="6" rx="1" fill="#FBBF24"/>
+      <rect x="840" y="171" width="24" height="6" rx="1" fill="#1E3A5F"/>
+
+      <!-- Animated Telemetry Connector Beam -->
+      <line class="beam" x1="880" y1="158" x2="932" y2="158" stroke="#22D3EE" stroke-width="2"/>
+
+      <!-- Animated Equalizer / Telemetry Bars -->
+      <rect class="bar1" x="942" y="162" width="14" height="22" rx="3" fill="#38BDF8"/>
+      <rect class="bar2" x="964" y="150" width="14" height="34" rx="3" fill="#22D3EE"/>
+      <rect class="bar3" x="986" y="156" width="14" height="28" rx="3" fill="#34D399"/>
+      <rect class="bar4" x="1008" y="144" width="14" height="40" rx="3" fill="#A78BFA"/>
+      <line x1="936" y1="190" x2="1032" y2="190" stroke="#334155" stroke-width="1.2"/>
+
+      <!-- Bottom Status inside Widget -->
+      <text x="800" y="226" class="font-mono" font-size="10.5" fill="#94A3B8">BRONZE → SILVER → GOLD</text>
+      <text x="1046" y="226" text-anchor="end" class="font-mono" font-size="10.5" font-weight="700" fill="#34D399">ACTIVE</text>
+    </g>
+
+    <!-- Outer Border -->
+    <rect x="0.75" y="0.75" width="1098.5" height="268.5" rx="15.5" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+  </g>
+</svg>

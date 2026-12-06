@@ -1,10 +1,25 @@
-﻿<div align="center">
+<div align="center">
 
-# SmartBuild HQ — Real-Time IoT Data Pipeline & Building Intelligence
+<img src="docs/assets/hero_banner.svg" alt="SmartBuild HQ — Real-Time IoT Data Pipeline" width="100%" />
 
-**Enterprise Hybrid Lambda Architecture · DEPI Microsoft Data Engineer Graduation Project**
+<br />
 
-<p><img src="docs/badges/depi.svg" alt="DEPI" /> <img src="docs/badges/python.svg" alt="Python" /> <img src="docs/badges/sql.svg" alt="SQL Server" /> <img src="docs/badges/streamlit.svg" alt="Streamlit" /> <img src="docs/badges/tests.svg" alt="Tests" /> <img src="docs/badges/perf.svg" alt="Throughput" /></p>
+<p>
+  <img src="docs/badges/depi.svg" alt="DEPI" />
+  <img src="docs/badges/python.svg" alt="Python" />
+  <img src="docs/badges/sql.svg" alt="SQL Server" />
+  <img src="docs/badges/streamlit.svg" alt="Streamlit" />
+  <img src="docs/badges/tests.svg" alt="Tests" />
+  <img src="docs/badges/perf.svg" alt="Throughput" />
+</p>
+
+<p>
+  <a href="#end-to-end-hybrid-lambda-architecture">Architecture</a> •
+  <a href="#dimensional-data-warehouse-microsoft-sql-server">Data Warehouse</a> •
+  <a href="#performance--scalability-benchmark">Benchmark</a> •
+  <a href="#quickstart-guide">Quickstart</a> •
+  <a href="#depi-milestone-verification">Milestones</a>
+</p>
 
 </div>
 
@@ -13,6 +28,10 @@
 ## Executive Summary
 
 **SmartBuild HQ** is a production-grade **Real-Time IoT Data Engineering & Observability Platform** built for the **Digital Egypt Pioneers Initiative (DEPI) — Microsoft Data Engineer Track**. It simulates **8 multi-telemetry IoT sensors** across **4 commercial building zones** every 5 seconds, ingests raw JSON/CSV streams into a **Medallion Architecture (Bronze → Silver → Gold)**, detects real-time SLA threshold breaches and idle energy waste, loads a **Dimensional Data Warehouse** in **Microsoft SQL Server / Azure SQL**, and serves a **6-page Industrial Command Center**.
+
+<div align="center">
+  <img src="docs/assets/pipeline_flow.svg" alt="Animated Medallion Data Flow" width="100%" />
+</div>
 
 ---
 
@@ -27,6 +46,18 @@
 - **Smart Building Multi-Zone SLAs:** Distinct thresholds per zone (`Server Room`, `Open Workspace`, `Conference Hall`, `HVAC Mechanical Room`) monitoring temperature (`°C`), humidity (`% RH`), indoor air quality (`CO₂ ppm`), power demand (`kW`), and occupancy.
 - **Data Quality & Idempotency:** Strict JSON schema validation, Dead-Letter Queue (`DLQ`) routing, exponential backoff retries, zone-median null imputation, Z-score anomaly detection, and `UNIQUE INDEX` deduplication on `Fact_Alerts`.
 - **6-Page Enterprise Command Center:** Interactive **Building Digital Twin SVG Floor Plan**, glowing **SLA Radial Gauges**, **Building Monitor & Device Diagnostics**, **Pipeline Observability (P50/P95 Latency)**, **Airflow-style Pipeline Runs History**, **Alerts Investigation Center**, and **Data Inspection & Quality Workbench**.
+
+<details>
+<summary><b>View Building Zone SLA Thresholds (4 Zones · 8 Sensors)</b></summary>
+
+| Zone ID | Zone Name | Floor | Criticality | Sensors | Temp (`°C`) | Humidity (`% RH`) | Max `CO₂` | Max Power |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `ZONE-SRV` | Server Room | 1 | `HIGH` | `SNS-SRV-01, 02` | `16.0 – 27.0` | `35 – 60%` | `1000 ppm` | `24.0 kW` |
+| `ZONE-WRK` | Open Workspace | 2 | `MEDIUM` | `SNS-WRK-01, 02` | `18.0 – 28.0` | `30 – 65%` | `1100 ppm` | `16.0 kW` |
+| `ZONE-CNF` | Conference Hall | 4 | `MEDIUM` | `SNS-CNF-01, 02` | `18.0 – 27.5` | `30 – 65%` | `1200 ppm` | `14.0 kW` |
+| `ZONE-HVC` | HVAC Mechanical Room | 0 | `HIGH` | `SNS-HVC-01, 02` | `12.0 – 35.0` | `25 – 75%` | `1000 ppm` | `38.0 kW` |
+
+</details>
 
 ---
 
@@ -44,13 +75,14 @@
 | `Fact_Zone_Hourly_Summary` | Fact (Gold KPIs) | Hourly zone aggregations (`avg_temp_c`, `max_temp_c`, `total_power_kw`, `anomaly_count`) |
 | `Fact_Alerts` | Fact (Streaming) | Deduplicated real-time `CRITICAL` and `WARNING` SLA alerts |
 
-> Production T-SQL analytical queries (CTEs, `DENSE_RANK()`, Rolling Moving Averages, SLA Compliance %, and Idle Energy Waste) are ready to execute in SSMS via `sql/analytics_queries.sql`.
+> [!NOTE]
+> Production T-SQL analytical queries (CTEs, `DENSE_RANK()`, Rolling Moving Averages, SLA Compliance %, and Idle Energy Waste) are ready to execute in SSMS via [`sql/analytics_queries.sql`](sql/analytics_queries.sql).
 
 ---
 
 ## Performance & Scalability Benchmark
 
-Measured via `scripts/benchmark_pipeline.py` (Bronze → Silver cleaning → Gold Dimensional Schema → Real-time SLA evaluation):
+Measured via [`scripts/benchmark_pipeline.py`](scripts/benchmark_pipeline.py) (Bronze → Silver cleaning → Gold Dimensional Schema → Real-time SLA evaluation):
 
 | Scale (Events) | Total Time | Throughput | Avg Latency / Event | Peak RAM | Alerts Detected |
 | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -62,39 +94,42 @@ Measured via `scripts/benchmark_pipeline.py` (Bronze → Silver cleaning → Gol
 
 ## Quickstart Guide
 
+### 1. Clone & Setup Environment
 ```powershell
-git clone [https://github.com/el-sayedsamir/real-time-iot-data-pipeline.git](https://github.com/el-sayedsamir/real-time-iot-data-pipeline.git)
+git clone https://github.com/el-sayedsamir/real-time-iot-data-pipeline.git
 cd real-time-iot-data-pipeline
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 copy .env.example .env
+```
 
-# 1. Generate & ingest telemetry (use --mode hybrid to also stream to Azure Event Hubs + ADLS Gen2)
+### 2. Run the End-to-End Pipeline
+```powershell
+# Step 1: Simulate & ingest telemetry (--mode local or --mode hybrid for Azure)
 python src/simulator/iot_simulator.py --cycles 25 --interval 1 --mode local
 
-# 2. Run Batch ETL (Bronze -> Silver -> Gold SQLite DW + ADLS Gen2 Parquet)
+# Step 2: Run Batch ETL (Bronze -> Silver Parquet -> Gold SQLite / ADLS Gen2)
 python src/batch_etl/batch_etl.py
 
-# 3. Run Real-Time Stream & Alert Processor
+# Step 3: Run Real-Time Stream & Alert Processor
 python src/streaming/stream_processor.py --mode local --replay
 
-# 4. Launch 6-Page Streamlit Command Center
+# Step 4: Launch the 6-Page Streamlit Command Center
 streamlit run src/dashboard/app.py
 ```
 
-> **Active Gold Layer:** Uses local SQLite (`data/gold/smart_building_dw.db`) + Azure Data Lake Storage Gen2 Parquet (`silver/` & `gold/`) out-of-the-box. Loading into Microsoft SQL Server (SSMS) or Azure SQL Database (`src/batch_etl/load_sql_server.py`) is supported when SQL connection settings are configured in `.env`.
+> [!TIP]
+> **Active Gold Layer:** Uses local SQLite (`data/gold/smart_building_dw.db`) + Azure Data Lake Storage Gen2 Parquet (`silver/` & `gold/`) out-of-the-box. Loading into **Microsoft SQL Server (SSMS)** or **Azure SQL Database** (`src/batch_etl/load_sql_server.py`) is supported when SQL connection settings are configured in `.env`.
 
-### Automated Tests & Performance Benchmark
-
+### 3. Automated Tests & Performance Benchmark
 ```powershell
 python -m unittest discover -s tests -v
 python scripts/benchmark_pipeline.py
 ```
 
-### Microsoft Azure Cloud Activation
-
-See `docs/azure_deployment_guide.md` for the 10-minute FinOps-safe setup of **Azure Event Hubs**, **ADLS Gen2**, **Azure Data Factory**, **Azure Stream Analytics**, and **Azure SQL Database**.
+> [!IMPORTANT]
+> **Microsoft Azure Cloud Activation (FinOps-Safe):** Follow [`docs/azure_deployment_guide.md`](docs/azure_deployment_guide.md) for the 10-minute setup of **Azure Event Hubs**, **ADLS Gen2**, **Azure Data Factory**, **Azure Stream Analytics**, and **Azure SQL Database**.
 
 ---
 
