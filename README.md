@@ -129,7 +129,7 @@ python scripts/benchmark_pipeline.py
 ```
 
 > [!IMPORTANT]
-> **Microsoft Azure Cloud Activation (FinOps-Safe):** Follow [`docs/azure_deployment_guide.md`](docs/azure_deployment_guide.md) for the 10-minute setup of **Azure Event Hubs**, **ADLS Gen2**, **Azure Data Factory**, **Azure Stream Analytics**, and **Azure SQL Database**.
+> **Microsoft Azure Cloud Activation :** Follow [`docs/azure_deployment_guide.md`](docs/azure_deployment_guide.md) for the 10-minute setup of **Azure Event Hubs**, **ADLS Gen2**, **Azure Data Factory**, **Azure Stream Analytics**, and **Azure SQL Database**.
 
 ---
 
